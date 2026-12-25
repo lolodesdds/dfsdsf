@@ -5,9 +5,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - shell: bash
-        run: cmake -S «$(dirname «$(find . -name CMakeLists.txt | head -1)»)» -B build -A x64
-      - run: cmake —build build —config Release —parallel
+      - run: cmake -S DefkaTune -B build -A x64
+      - run: cmake --build build --config Release --parallel
       - uses: actions/upload-artifact@v4
         with:
           name: DefkaTune-Windows-VST3
